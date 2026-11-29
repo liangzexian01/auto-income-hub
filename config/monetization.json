@@ -7,11 +7,13 @@
     "cta_text": "投放赞助 / 联系合作",
     "cta_url": "#custom-service"
   },
+  "wechat_id": "l727283uhdikjvwiih6",
+  "pay_qr_path": "./wechat-pay.jpg",
   "custom_service": {
     "title": "需要定制自动化脚本 / AI Agent 获客流水线？",
-    "desc": "支持网页爬虫、数据清洗、飞书/Webhook 通知、自动外联与独立站部署，最快 24 小时交付可用版本。",
-    "cta_text": "预约 1v1 需求沟通",
-    "cta_url": "mailto:contact@example.com?subject=Automation%20Custom%20Request"
+    "desc": "支持网页爬虫、数据清洗、飞书/Webhook 通知、自动外联与独立站部署，最快 24 小时交付可用版本。微信：l727283uhdikjvwiih6",
+    "cta_text": "扫码下单 / 联系微信",
+    "cta_url": "#pay-modal"
   },
   "affiliate_picks": [
     {

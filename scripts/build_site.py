@@ -64,7 +64,7 @@ def load_monetization() -> dict[str, Any]:
     try:
         loaded = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
         if isinstance(loaded, dict):
-            for key in ("site_title", "site_url", "sponsor", "custom_service", "affiliate_picks"):
+            for key in ("site_title", "site_url", "wechat_id", "pay_qr_path", "sponsor", "custom_service", "affiliate_picks"):
                 if key in loaded and loaded[key]:
                     cfg[key] = loaded[key]
     except (json.JSONDecodeError, OSError):
@@ -144,6 +144,8 @@ def build_html(cases: list[dict[str, Any]], updated_at: str, cfg: dict[str, Any]
     safe_svc_desc = html.escape(str(custom_svc.get("desc", "")))
     safe_svc_cta_text = html.escape(str(custom_svc.get("cta_text", "")))
     safe_svc_cta_url = html.escape(str(custom_svc.get("cta_url", "#")), quote=True)
+    safe_wechat_id = html.escape(str(cfg.get("wechat_id", "l727283uhdikjvwiih6")))
+    safe_qr_path = html.escape(str(cfg.get("pay_qr_path", "./wechat-pay.jpg")), quote=True)
 
     safe_updated = html.escape(updated_at)
     return f"""<!DOCTYPE html>
@@ -410,6 +412,19 @@ def build_html(cases: list[dict[str, Any]], updated_at: str, cfg: dict[str, Any]
     </section>
   </div>
 
+  <div id="pay-modal" style="display:none;position:fixed;inset:0;background:rgba(5,8,15,0.82);z-index:999;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:#121826;border:1px solid #2e3a59;border-radius:16px;max-width:380px;width:100%;padding:22px;text-align:center;position:relative;">
+      <button id="close-pay-modal" type="button" style="position:absolute;top:12px;right:14px;background:transparent;border:none;color:#93a1b8;font-size:20px;cursor:pointer;">&times;</button>
+      <h3 style="margin:0 0 8px;font-size:18px;">微信扫码下单 / 1v1 定制沟通</h3>
+      <p style="margin:0 0 14px;font-size:13px;color:#93a1b8;">付款后请添加微信并发送付款截图，确认收款后立即安排交付。</p>
+      <img src="{safe_qr_path}" alt="微信收款码" style="width:220px;max-width:100%;border-radius:12px;border:1px solid #232d42;background:#fff;" />
+      <div style="margin-top:14px;padding:10px;border-radius:10px;background:#0b0f17;border:1px solid #232d42;font-size:13px;">
+        微信号：<strong id="wechat-id-text">{safe_wechat_id}</strong>
+        <button id="copy-wechat-btn" type="button" style="margin-left:8px;background:#38bdf8;color:#06101c;border:none;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer;">复制</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {{
       const searchBox = document.getElementById("search-box");
@@ -445,6 +460,31 @@ def build_html(cases: list[dict[str, Any]], updated_at: str, cfg: dict[str, Any]
         activeCategory = btn.getAttribute("data-filter") || "ALL";
         applyFilter();
       }});
+
+      const payModal = document.getElementById("pay-modal");
+      const closePayModal = document.getElementById("close-pay-modal");
+      const copyWechatBtn = document.getElementById("copy-wechat-btn");
+      const wechatIdText = document.getElementById("wechat-id-text");
+      document.querySelectorAll('a[href="#pay-modal"]').forEach((el) => {{
+        el.addEventListener("click", function (e) {{
+          e.preventDefault();
+          payModal.style.display = "flex";
+        }});
+      }});
+      if (closePayModal) {{
+        closePayModal.addEventListener("click", () => {{ payModal.style.display = "none"; }});
+      }}
+      if (payModal) {{
+        payModal.addEventListener("click", (e) => {{ if (e.target === payModal) payModal.style.display = "none"; }});
+      }}
+      if (copyWechatBtn && wechatIdText) {{
+        copyWechatBtn.addEventListener("click", () => {{
+          navigator.clipboard.writeText(wechatIdText.textContent || "").then(() => {{
+            copyWechatBtn.textContent = "已复制";
+            setTimeout(() => {{ copyWechatBtn.textContent = "复制"; }}, 1800);
+          }});
+        }});
+      }}
     }})();
   </script>
 </body>
