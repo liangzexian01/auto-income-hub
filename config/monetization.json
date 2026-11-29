@@ -1,0 +1,39 @@
+{
+  "site_title": "Auto-Income Hub | AI Agent 实战赚钱案例库",
+  "site_url": "https://liangzexian01.github.io/auto-income-hub/",
+  "sponsor": {
+    "badge": "Sponsor Slot Available / 首页赞助位招租",
+    "text": "面向 AI 开发者与自动化从业者精准曝光（参考定价：¥999/周 或 $149/周）",
+    "cta_text": "投放赞助 / 联系合作",
+    "cta_url": "#custom-service"
+  },
+  "custom_service": {
+    "title": "需要定制自动化脚本 / AI Agent 获客流水线？",
+    "desc": "支持网页爬虫、数据清洗、飞书/Webhook 通知、自动外联与独立站部署，最快 24 小时交付可用版本。",
+    "cta_text": "预约 1v1 需求沟通",
+    "cta_url": "mailto:contact@example.com?subject=Automation%20Custom%20Request"
+  },
+  "affiliate_picks": [
+    {
+      "name": "Make / n8n Cloud Automation",
+      "tag": "Workflow Engine",
+      "desc": "Zero-code & hybrid webhook workflows for lead scraping, CRM sync, and auto-reporting.",
+      "cta": "Replace with your Affiliate URL",
+      "url": "#affiliate-n8n"
+    },
+    {
+      "name": "Cloudflare Pages + Workers",
+      "tag": "Free Edge Hosting",
+      "desc": "Deploy static AI directories & serverless API proxies at $0 base cost with global CDN.",
+      "cta": "Replace with your Referral URL",
+      "url": "#affiliate-cloudflare"
+    },
+    {
+      "name": "Scrape / Proxy Infrastructure",
+      "tag": "Data Pipeline",
+      "desc": "Residential proxies & headless browser APIs for reliable daily market intelligence.",
+      "cta": "Replace with your Affiliate URL",
+      "url": "#affiliate-proxy"
+    }
+  ]
+}

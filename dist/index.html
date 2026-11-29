@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto-Income Hub | AI Agent 实战赚钱案例库</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-hover: #182032;
+      --border: #232d42;
+      --text: #e6edf7;
+      --muted: #93a1b8;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top, #131b2e 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+    .sponsor-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(56,189,248,0.14), rgba(168,85,247,0.14));
+      border: 1px solid rgba(56,189,248,0.35);
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    .sponsor-pill {
+      background: rgba(245,158,11,0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245,158,11,0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+    .sponsor-cta {
+      background: var(--accent);
+      color: #06101c;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(26px, 4vw, 38px);
+      letter-spacing: -0.02em;
+    }
+    .subtitle { color: var(--muted); margin: 0; font-size: 15px; }
+    .stats-box {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .stat-chip {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .stat-chip strong { color: var(--text); }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { color: var(--text); border-color: #3a4a6b; }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #06101c;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #3a4f75;
+      background: var(--panel-hover);
+    }
+    .card.hidden { display: none; }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .badge-hn { background: rgba(245,158,11,0.16); color: #fbbf24; }
+    .badge-gh { background: rgba(56,189,248,0.16); color: #7dd3fc; }
+    .badge-cat { background: rgba(168,85,247,0.16); color: #d8b4fe; }
+    .score { margin-left: auto; color: var(--green); font-weight: 700; }
+    .card-title { margin: 2px 0 0; font-size: 17px; line-height: 1.35; }
+    .card-title a:hover { color: var(--accent); }
+    .card-summary { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+    .card-footer { padding-top: 6px; border-top: 1px solid rgba(35,45,66,0.7); }
+    .visit-link { font-size: 13px; color: var(--accent); font-weight: 600; }
+    .section-block { margin-top: 44px; }
+    .section-title { font-size: 20px; margin: 0 0 14px; }
+    .aff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .aff-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .aff-card:hover { border-color: var(--accent); }
+    .aff-tag { font-size: 12px; color: var(--amber); font-weight: 700; }
+    .aff-name { font-size: 16px; font-weight: 700; }
+    .aff-desc { margin: 0; font-size: 13px; color: var(--muted); flex: 1; }
+    .aff-cta { font-size: 13px; color: var(--accent); font-weight: 600; }
+    .service-cta {
+      margin-top: 32px;
+      padding: 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #131c31, #19162e);
+      border: 1px solid #2e3a59;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .service-cta h2 { margin: 0 0 6px; font-size: 20px; }
+    .service-cta p { margin: 0; color: var(--muted); font-size: 14px; }
+    .service-btn {
+      background: var(--green);
+      color: #05140b;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .empty-state { display: none; text-align: center; color: var(--muted); padding: 36px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sponsor-banner" id="sponsor-slot">
+      <div>
+        <span class="sponsor-pill">Sponsor Slot Available / 首页赞助位招租</span>
+        <span>面向 AI 开发者与自动化从业者精准曝光（参考定价：¥999/周 或 $149/周）</span>
+      </div>
+      <a class="sponsor-cta" href="#custom-service">投放赞助 / 联系合作</a>
+    </div>
+
+    <header>
+      <div>
+        <h1>Auto-Income Hub</h1>
+        <p class="subtitle">全自动采集全球高价值 AI Agent 实战工作流与开源自动化项目</p>
+      </div>
+      <div class="stats-box">
+        <div class="stat-chip">已收录案例：<strong id="total-count">25</strong></div>
+        <div class="stat-chip">最近更新：<strong>2026-11-29T12:34:59+08:00</strong></div>
+      </div>
+    </header>
+
+    <section class="controls">
+      <input id="search-box" class="search-input" type="search" placeholder="搜索关键词（如：outreach, scraping, github, mcp, workflow...）" />
+      <div class="filters" id="filter-bar">
+        <button class="filter-btn active" data-filter="ALL">全部 (25)</button><button class="filter-btn" data-filter="Sales &amp; Marketing">Sales &amp; Marketing (2)</button><button class="filter-btn" data-filter="Work &amp; Operations">Work &amp; Operations (3)</button><button class="filter-btn" data-filter="DevOps &amp; Coding">DevOps &amp; Coding (11)</button><button class="filter-btn" data-filter="General">General (9)</button>
+      </div>
+    </section>
+
+    <section class="grid" id="cases-grid">
+      
+      <article class="card" data-category="DevOps &amp; Coding" data-search="vercel-labs/agent-browser browser automation cli for ai agents devops &amp; coding github">
+        <div class="card-top">
+          <span class="badge badge-gh">GitHub</span>
+          <span class="badge badge-cat">DevOps &amp; Coding</span>
+          <span class="score">54,516 stars</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/vercel-labs/agent-browser" target="_blank" rel="noopener noreferrer">vercel-labs/agent-browser</a></h3>
+        <p class="card-summary">Browser automation CLI for AI agents</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/vercel-labs/agent-browser" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="General" data-search="khoj-ai/khoj your ai second brain. self-hostable. get answers from the web or your docs. build custom agents, schedule automations, do deep research. turn any online or local llm into your personal, autonomous ai (gpt, claude, gemini, llama, qwen, mi... general github">
+        <div class="card-top">
+          <span class="badge badge-gh">GitHub</span>
+          <span class="badge badge-cat">General</span>
+          <span class="score">38,281 stars</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/khoj-ai/khoj" target="_blank" rel="noopener noreferrer">khoj-ai/khoj</a></h3>
+        <p class="card-summary">Your AI second brain. Self-hostable. Get answers from the web or your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal, autonomous AI (gpt, claude, gemini, llama, qwen, mi...</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/khoj-ai/khoj" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="General" data-search="budibase/budibase ai agents, automations and apps that run your operations. model agnostic. general github">
+        <div class="card-top">
+          <span class="badge badge-gh">GitHub</span>
+          <span class="badge badge-cat">General</span>
+          <span class="score">28,457 stars</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/Budibase/budibase" target="_blank" rel="noopener noreferrer">Budibase/budibase</a></h3>
+        <p class="card-summary">AI agents, automations and apps that run your operations. Model agnostic.</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/Budibase/budibase" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="Sales &amp; Marketing" data-search="enescingoz/awesome-n8n-templates 280+ free n8n automation templates — ready-to-use workflows for gmail, telegram, slack, discord, whatsapp, google drive, notion, openai, and more. ai agents, rag chatbots, email automation, social media, devops, and document processing.... sales &amp; marketing github">
+        <div class="card-top">
+          <span class="badge badge-gh">GitHub</span>
+          <span class="badge badge-cat">Sales &amp; Marketing</span>
+          <span class="score">26,622 stars</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/enescingoz/awesome-n8n-templates" target="_blank" rel="noopener noreferrer">enescingoz/awesome-n8n-templates</a></h3>
+        <p class="card-summary">280+ free n8n automation templates — ready-to-use workflows for Gmail, Telegram, Slack, Discord, WhatsApp, Google Drive, Notion, OpenAI, and more. AI agents, RAG chatbots, email automation, social media, DevOps, and document processing....</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/enescingoz/awesome-n8n-templates" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="DevOps &amp; Coding" data-search="activepieces/activepieces ai agents &amp; mcps &amp; ai workflow automation • (~400 mcp servers for ai agents) • ai automation / ai agent with mcps • ai workflows &amp; ai agents • mcps for ai agents devops &amp; coding github">
+        <div class="card-top">
+          <span class="badge badge-gh">GitHub</span>
+          <span class="badge badge-cat">DevOps &amp; Coding</span>
+          <span class="score">25,777 stars</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/activepieces/activepieces" target="_blank" rel="noopener noreferrer">activepieces/activepieces</a></h3>
+        <p class="card-summary">AI Agents &amp; MCPs &amp; AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows &amp; AI Agents • MCPs for AI Agents</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/activepieces/activepieces" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="DevOps &amp; Coding" data-search="citrolabs/ego-lite the fastest browser for ai agents to run browser automation, built for sharing your logged-in browser state with your ai agents, like codex or claude code, without disturbing you. zero cost, zero config. devops &amp; coding github">
+        <div class="card-top">
+          <span class="badge badge-gh">GitHub</span>
+          <span class="badge badge-cat">DevOps &amp; Coding</span>
+          <span class="score">24,883 stars</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/citrolabs/ego-lite" target="_blank" rel="noopener noreferrer">citrolabs/ego-lite</a></h3>
+        <p class="card-summary">The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents, like Codex or Claude Code, without disturbing you. Zero cost, zero config.</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/citrolabs/ego-lite" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="Sales &amp; Marketing" data-search="apify/apify-mcp-server the apify mcp server enables your ai agents to extract data from social media, search engines, maps, e-commerce sites, or any other website using thousands of ready-made scrapers, crawlers, and automation tools available on the apify store. sales &amp; marketing github">
+        <div class="card-top">
+          <span class="badge badge-gh">GitHub</span>
+          <span class="badge badge-cat">Sales &amp; Marketing</span>
+          <span class="score">18,338 stars</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/apify/apify-mcp-server" target="_blank" rel="noopener noreferrer">apify/apify-mcp-server</a></h3>
+        <p class="card-summary">The Apify MCP server enables your AI agents to extract data from social media, search engines, maps, e-commerce sites, or any other website using thousands of ready-made scrapers, crawlers, and automation tools available on the Apify Store.</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/apify/apify-mcp-server" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="Work &amp; Operations" data-search="nanobrowser/nanobrowser open-source ai agent for web automation. use your real, logged-in browser to automate daily tasks. work &amp; operations github">
+        <div class="card-top">
+          <span class="badge badge-gh">GitHub</span>
+          <span class="badge badge-cat">Work &amp; Operations</span>
+          <span class="score">14,427 stars</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/nanobrowser/nanobrowser" target="_blank" rel="noopener noreferrer">nanobrowser/nanobrowser</a></h3>
+        <p class="card-summary">Open-source AI agent for web automation. Use your real, logged-in browser to automate daily tasks.</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/nanobrowser/nanobrowser" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="DevOps &amp; Coding" data-search="0x4m4/hexstrike-ai hexstrike ai mcp agents is an advanced mcp server that lets ai agents (claude, gpt, copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research.... devops &amp; coding github">
+        <div class="card-top">
+          <span class="badge badge-gh">GitHub</span>
+          <span class="badge badge-cat">DevOps &amp; Coding</span>
+          <span class="score">13,982 stars</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/0x4m4/hexstrike-ai" target="_blank" rel="noopener noreferrer">0x4m4/hexstrike-ai</a></h3>
+        <p class="card-summary">HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research....</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/0x4m4/hexstrike-ai" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="DevOps &amp; Coding" data-search="tencent/browserskill let ai agents use your real, logged-in browser without interrupting your work. cli + extension for browser automation across any shell-capable ai agent. devops &amp; coding github">
+        <div class="card-top">
+          <span class="badge badge-gh">GitHub</span>
+          <span class="badge badge-cat">DevOps &amp; Coding</span>
+          <span class="score">10,787 stars</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/Tencent/BrowserSkill" target="_blank" rel="noopener noreferrer">Tencent/BrowserSkill</a></h3>
+        <p class="card-summary">Let AI agents use your real, logged-in browser without interrupting your work. CLI + extension for browser automation across any shell-capable AI agent.</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/Tencent/BrowserSkill" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="General" data-search="show hn: agentstate – lightweight state manager for multi-agent ai workflows agentstate to solve a problem i kept running into: managing state for multi-agent ai systems is surprisingly hard. when you have multiple ai agents that need to coordinate, persist their state, and query each other&amp;#x27;s status, you typ... general hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">General</span>
+          <span class="score">16 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/ayushmi/agentstate" target="_blank" rel="noopener noreferrer">Show HN: AgentState – Lightweight state manager for multi-agent AI workflows</a></h3>
+        <p class="card-summary">AgentState to solve a problem I kept running into: managing state for multi-agent AI systems is surprisingly hard. When you have multiple AI agents that need to coordinate, persist their state, and query each other&amp;#x27;s status, you typ...</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/ayushmi/agentstate" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="General" data-search="ask hn: how are you orchestrating multi-agent ai workflows in production? i&amp;#x27;ve been building ai agent pipelines for the past year and curious how others handle it. specifically: - do you use a framework (langchain, crewai) or roll your own - how do you handle agent-to-agent data passing? - what does your... general hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">General</span>
+          <span class="score">8 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://news.ycombinator.com/item?id=47660705" target="_blank" rel="noopener noreferrer">Ask HN: How are you orchestrating multi-agent AI workflows in production?</a></h3>
+        <p class="card-summary">I&amp;#x27;ve been building AI agent pipelines for the past year and curious how others handle it. Specifically: - Do you use a framework (LangChain, CrewAI) or roll your own - How do you handle agent-to-agent data passing? - What does your...</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://news.ycombinator.com/item?id=47660705" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="Work &amp; Operations" data-search="show hn: openflow – ai agent workflow builder hacker news discussion on ai agent workflows (6 points, 0 comments). work &amp; operations hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">Work &amp; Operations</span>
+          <span class="score">6 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/SeeRay11/OpenFlow" target="_blank" rel="noopener noreferrer">Show HN: OpenFlow – AI Agent Workflow Builder</a></h3>
+        <p class="card-summary">Hacker News discussion on AI agent workflows (6 points, 0 comments).</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/SeeRay11/OpenFlow" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="General" data-search="snapstate - persistent state for ai agent workflows hacker news discussion on ai agent workflows (6 points, 0 comments). general hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">General</span>
+          <span class="score">6 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://snapstate.dev" target="_blank" rel="noopener noreferrer">SnapState - Persistent state for AI agent workflows</a></h3>
+        <p class="card-summary">Hacker News discussion on AI agent workflows (6 points, 0 comments).</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://snapstate.dev" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="DevOps &amp; Coding" data-search="show hn: elf0 – build and run ai agent workflows in yaml (cli) hi hn — i built elf0, a command-line tool to define and run ai agent workflows in yaml. it helps you iterate on small multi-step &amp;quot;agents&amp;quot; without scaffolding a whole codebase. the agent patterns described in anthropic&amp;#x27;s ar... devops &amp; coding hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">DevOps &amp; Coding</span>
+          <span class="score">6 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://elf0.com" target="_blank" rel="noopener noreferrer">Show HN: Elf0 – Build and run AI agent workflows in YAML (CLI)</a></h3>
+        <p class="card-summary">Hi HN — I built Elf0, a command-line tool to define and run AI agent workflows in YAML. It helps you iterate on small multi-step &amp;quot;agents&amp;quot; without scaffolding a whole codebase. The agent patterns described in Anthropic&amp;#x27;s ar...</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://elf0.com" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="DevOps &amp; Coding" data-search="show hn: ai agents – ruby sdk for building multi-agent ai workflows a few weeks ago, we started looking for a good framework to build agentic workflows within our rails monolith at chatwoot, but couldn&amp;#x27;t find anything that fit our needs. so, we decided to build our own. the sdk lets you create multi... devops &amp; coding hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">DevOps &amp; Coding</span>
+          <span class="score">6 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/chatwoot/ai-agents" target="_blank" rel="noopener noreferrer">Show HN: AI Agents – Ruby SDK for building multi-agent AI workflows</a></h3>
+        <p class="card-summary">A few weeks ago, we started looking for a good framework to build agentic workflows within our Rails monolith at Chatwoot, but couldn&amp;#x27;t find anything that fit our needs. So, we decided to build our own. The SDK lets you create multi...</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/chatwoot/ai-agents" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="DevOps &amp; Coding" data-search="show hn: kelos – define your ai coding agent workflow as yaml on kubernetes kelos is a kubernetes framework for orchestrating autonomous ai coding agents (like claude code) in ephemeral pods. the original goal was sandboxing — i didn&amp;#x27;t want to run agents with --dangerously-skip-permissions locally. but the... devops &amp; coding hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">DevOps &amp; Coding</span>
+          <span class="score">4 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/kelos-dev/kelos" target="_blank" rel="noopener noreferrer">Show HN: Kelos – Define your AI coding agent workflow as YAML on Kubernetes</a></h3>
+        <p class="card-summary">Kelos is a Kubernetes framework for orchestrating autonomous AI coding agents (like Claude Code) in ephemeral pods. The original goal was sandboxing — I didn&amp;#x27;t want to run agents with --dangerously-skip-permissions locally. But the...</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/kelos-dev/kelos" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="DevOps &amp; Coding" data-search="show hn: a gitops-style registry for ai agent workflows, skills and mcp servers hacker news discussion on ai agent workflows (4 points, 1 comments). devops &amp; coding hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">DevOps &amp; Coding</span>
+          <span class="score">4 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/Friz-zy/ai-capability-registry" target="_blank" rel="noopener noreferrer">Show HN: A GitOps-style registry for AI agent Workflows, Skills and MCP servers</a></h3>
+        <p class="card-summary">Hacker News discussion on AI agent workflows (4 points, 1 comments).</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/Friz-zy/ai-capability-registry" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="DevOps &amp; Coding" data-search="worktrunk: git worktree management for parallel ai agent workflows hacker news discussion on ai agent workflows (4 points, 0 comments). devops &amp; coding hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">DevOps &amp; Coding</span>
+          <span class="score">4 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://worktrunk.dev" target="_blank" rel="noopener noreferrer">Worktrunk: Git worktree management for parallel AI agent workflows</a></h3>
+        <p class="card-summary">Hacker News discussion on AI agent workflows (4 points, 0 comments).</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://worktrunk.dev" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="General" data-search="orca – executable skills and capabilities for ai agent workflows hacker news discussion on ai agent workflows (3 points, 1 comments). general hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">General</span>
+          <span class="score">3 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/gfernandf/agent-skills" target="_blank" rel="noopener noreferrer">Orca – Executable skills and capabilities for AI agent workflows</a></h3>
+        <p class="card-summary">Hacker News discussion on AI agent workflows (3 points, 1 comments).</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/gfernandf/agent-skills" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="General" data-search="conductor – multi-agent ai workflows in yaml with parallelism and human gate hacker news discussion on ai agent workflows (3 points, 1 comments). general hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">General</span>
+          <span class="score">3 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/microsoft/conductor" target="_blank" rel="noopener noreferrer">Conductor – Multi-agent AI workflows in YAML with parallelism and human gate</a></h3>
+        <p class="card-summary">Hacker News discussion on AI agent workflows (3 points, 1 comments).</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/microsoft/conductor" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="General" data-search="tsce and hyperdimensional anchors: making ai agents/workflows reliable at scale hacker news discussion on ai agent workflows (3 points, 1 comments). general hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">General</span>
+          <span class="score">3 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/AutomationOptimization/tsce_demo" target="_blank" rel="noopener noreferrer">TSCE and HyperDimensional Anchors: Making AI agents/workflows reliable at scale</a></h3>
+        <p class="card-summary">Hacker News discussion on AI agent workflows (3 points, 1 comments).</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/AutomationOptimization/tsce_demo" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="General" data-search="semantic transactions: securing untrusted ai agent workflows at the os boundary hacker news discussion on ai agent workflows (3 points, 0 comments). general hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">General</span>
+          <span class="score">3 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://latentdynamics.substack.com/p/semantic-transactions-securing-untrusted" target="_blank" rel="noopener noreferrer">Semantic transactions: securing untrusted AI agent workflows at the OS boundary</a></h3>
+        <p class="card-summary">Hacker News discussion on AI agent workflows (3 points, 0 comments).</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://latentdynamics.substack.com/p/semantic-transactions-securing-untrusted" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="Work &amp; Operations" data-search="open-source ai agent workflow for auditing solidity smart contracts hacker news discussion on ai agent workflows (3 points, 0 comments). work &amp; operations hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">Work &amp; Operations</span>
+          <span class="score">3 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://github.com/chain-shield/ai-agent-audit" target="_blank" rel="noopener noreferrer">Open-source AI agent workflow for auditing Solidity smart contracts</a></h3>
+        <p class="card-summary">Hacker News discussion on AI agent workflows (3 points, 0 comments).</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://github.com/chain-shield/ai-agent-audit" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="DevOps &amp; Coding" data-search="show hn: run, build, and govern ai agent workflows for devops hey hn, two things kept coming up when we talked to teams building internal ai automation: rebuilding the same integrations, and automation touching production with no visibility into what it actually did. so we built retroshift, run and... devops &amp; coding hacker news">
+        <div class="card-top">
+          <span class="badge badge-hn">Hacker News</span>
+          <span class="badge badge-cat">DevOps &amp; Coding</span>
+          <span class="score">3 pts</span>
+        </div>
+        <h3 class="card-title"><a href="https://retroshift.dev" target="_blank" rel="noopener noreferrer">Show HN: Run, build, and govern AI agent workflows for DevOps</a></h3>
+        <p class="card-summary">Hey HN, Two things kept coming up when we talked to teams building internal AI automation: rebuilding the same integrations, and automation touching production with no visibility into what it actually did. So we built Retroshift, run and...</p>
+        <div class="card-footer">
+          <a class="visit-link" href="https://retroshift.dev" target="_blank" rel="noopener noreferrer">查看原项目 / 案例 &rarr;</a>
+        </div>
+      </article>
+    </section>
+    <div id="empty-state" class="empty-state">没有匹配当前筛选条件的案例，请尝试清空搜索词或切换分类。</div>
+
+    <section class="section-block" id="affiliate-picks">
+      <h2 class="section-title">效率工具推荐（Affiliate Tool Picks）</h2>
+      <div class="aff-grid">
+        
+        <a class="aff-card" href="#affiliate-n8n" target="_blank" rel="noopener noreferrer">
+          <div class="aff-tag">Workflow Engine</div>
+          <div class="aff-name">Make / n8n Cloud Automation</div>
+          <p class="aff-desc">Zero-code &amp; hybrid webhook workflows for lead scraping, CRM sync, and auto-reporting.</p>
+          <span class="aff-cta">Replace with your Affiliate URL &rarr;</span>
+        </a>
+
+        <a class="aff-card" href="#affiliate-cloudflare" target="_blank" rel="noopener noreferrer">
+          <div class="aff-tag">Free Edge Hosting</div>
+          <div class="aff-name">Cloudflare Pages + Workers</div>
+          <p class="aff-desc">Deploy static AI directories &amp; serverless API proxies at $0 base cost with global CDN.</p>
+          <span class="aff-cta">Replace with your Referral URL &rarr;</span>
+        </a>
+
+        <a class="aff-card" href="#affiliate-proxy" target="_blank" rel="noopener noreferrer">
+          <div class="aff-tag">Data Pipeline</div>
+          <div class="aff-name">Scrape / Proxy Infrastructure</div>
+          <p class="aff-desc">Residential proxies &amp; headless browser APIs for reliable daily market intelligence.</p>
+          <span class="aff-cta">Replace with your Affiliate URL &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="service-cta" id="custom-service">
+      <div>
+        <h2>需要定制自动化脚本 / AI Agent 获客流水线？</h2>
+        <p>支持网页爬虫、数据清洗、飞书/Webhook 通知、自动外联与独立站部署，最快 24 小时交付可用版本。</p>
+      </div>
+      <a class="service-btn" href="mailto:contact@example.com?subject=Automation%20Custom%20Request">预约 1v1 需求沟通</a>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const searchBox = document.getElementById("search-box");
+      const filterBar = document.getElementById("filter-bar");
+      const cards = Array.from(document.querySelectorAll("#cases-grid .card"));
+      const emptyState = document.getElementById("empty-state");
+      let activeCategory = "ALL";
+
+      function applyFilter() {
+        const q = (searchBox.value || "").trim().toLowerCase();
+        let visible = 0;
+        for (const card of cards) {
+          const cat = card.getAttribute("data-category") || "";
+          const hay = card.getAttribute("data-search") || "";
+          const matchCat = activeCategory === "ALL" || cat === activeCategory;
+          const matchQuery = !q || hay.includes(q);
+          if (matchCat && matchQuery) {
+            card.classList.remove("hidden");
+            visible += 1;
+          } else {
+            card.classList.add("hidden");
+          }
+        }
+        emptyState.style.display = visible === 0 ? "block" : "none";
+      }
+
+      searchBox.addEventListener("input", applyFilter);
+      filterBar.addEventListener("click", function (e) {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        filterBar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.getAttribute("data-filter") || "ALL";
+        applyFilter();
+      });
+    })();
+  </script>
+</body>
+</html>
