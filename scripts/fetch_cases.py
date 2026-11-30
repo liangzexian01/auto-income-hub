@@ -16,6 +16,8 @@ DATA_FILE = BASE_DIR / "data" / "cases.json"
 
 HN_URL = "https://hn.algolia.com/api/v1/search?query=AI%20agent%20workflow&tags=story&hitsPerPage=15"
 GH_URL = "https://api.github.com/search/repositories?q=ai+agent+automation+in:description&sort=stars&order=desc&per_page=10"
+DEVTO_URL = "https://dev.to/api/articles?tag=aiagent&per_page=10"
+REDDIT_URL = "https://www.reddit.com/r/AI_Agents/top.json?limit=10&t=week"
 
 CATEGORY_RULES: list[tuple[str, tuple[str, ...]]] = [
     (
@@ -218,6 +220,78 @@ def fetch_github(now_iso: str) -> tuple[list[dict[str, Any]], str | None]:
         return [], f"GitHub fetch failed: {exc}"
 
 
+def fetch_devto(now_iso: str) -> tuple[list[dict[str, Any]], str | None]:
+    """Fetch AI agent articles from Dev.to public API."""
+    try:
+        payload = fetch_json(DEVTO_URL)
+        items: list[dict[str, Any]] = []
+        if not isinstance(payload, list):
+            return [], "Dev.to unexpected payload"
+        for art in payload:
+            title = clean_text(art.get("title"), max_len=160)
+            url = art.get("url") or ""
+            if not title or not url:
+                continue
+            desc = clean_text(art.get("description"), max_len=240)
+            reactions = int(art.get("public_reactions_count") or 0)
+            summary = desc or f"Dev.to practical guide on AI agents ({reactions} reactions)."
+            items.append(
+                {
+                    "id": make_id(url),
+                    "title": title,
+                    "url": normalize_url(url),
+                    "source": "Dev.to",
+                    "category": classify_case(title, summary),
+                    "score": reactions,
+                    "score_label": f"{reactions} likes",
+                    "summary": summary,
+                    "created_at": art.get("published_at") or now_iso,
+                    "fetched_at": now_iso,
+                }
+            )
+        return items, None
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+        return [], f"Dev.to fetch failed: {exc}"
+
+
+def fetch_reddit(now_iso: str) -> tuple[list[dict[str, Any]], str | None]:
+    """Fetch top weekly posts from r/AI_Agents."""
+    try:
+        payload = fetch_json(
+            REDDIT_URL,
+            headers={"User-Agent": "auto-income-hub/1.0 (by /u/auto_income_hub)"},
+        )
+        children = payload.get("data", {}).get("children", [])
+        items: list[dict[str, Any]] = []
+        for child in children:
+            post = child.get("data") or {}
+            title = clean_text(post.get("title"), max_len=160)
+            permalink = post.get("permalink") or ""
+            url = f"https://www.reddit.com{permalink}" if permalink else (post.get("url") or "")
+            if not title or not url:
+                continue
+            selftext = clean_text(post.get("selftext"), max_len=240)
+            ups = int(post.get("ups") or 0)
+            summary = selftext or f"Reddit r/AI_Agents discussion ({ups} upvotes)."
+            items.append(
+                {
+                    "id": make_id(url),
+                    "title": title,
+                    "url": normalize_url(url),
+                    "source": "Reddit",
+                    "category": classify_case(title, summary),
+                    "score": ups,
+                    "score_label": f"{ups} ups",
+                    "summary": summary,
+                    "created_at": now_iso,
+                    "fetched_at": now_iso,
+                }
+            )
+        return items, None
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+        return [], f"Reddit fetch failed: {exc}"
+
+
 def load_existing_cases() -> list[dict[str, Any]]:
     """Load previously saved cases from data/cases.json if present."""
     if not DATA_FILE.exists():
@@ -245,9 +319,11 @@ def fetch_and_save() -> dict[str, Any]:
 
     hn_items, hn_err = fetch_hacker_news(now_iso)
     gh_items, gh_err = fetch_github(now_iso)
+    devto_items, devto_err = fetch_devto(now_iso)
+    reddit_items, reddit_err = fetch_reddit(now_iso)
 
-    errors = [err for err in (hn_err, gh_err) if err]
-    fetched_items = hn_items + gh_items
+    errors = [err for err in (hn_err, gh_err, devto_err, reddit_err) if err]
+    fetched_items = hn_items + gh_items + devto_items + reddit_items
 
     new_count = 0
     for item in fetched_items:

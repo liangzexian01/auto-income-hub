@@ -15,6 +15,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import build_site
 import fetch_cases
+import notify_muse
 
 
 def append_log(message: str) -> None:
@@ -30,11 +31,12 @@ def main() -> int:
     try:
         fetch_res = fetch_cases.fetch_and_save()
         build_res = build_site.build_all()
+        notify_res = notify_muse.notify()
         warn_str = f" warnings={len(fetch_res['errors'])}" if fetch_res["errors"] else ""
         msg = (
             f"SUCCESS total={fetch_res['total']} new={fetch_res['new_count']} "
             f"hn={fetch_res['hn_count']} gh={fetch_res['gh_count']}{warn_str} "
-            f"html={build_res['html_path']} posts={build_res['posts_path']}"
+            f"html={build_res['html_path']} posts={build_res['posts_path']} muse={notify_res}"
         )
         append_log(msg)
         print(msg)

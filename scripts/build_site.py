@@ -13,6 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_FILE = BASE_DIR / "data" / "cases.json"
 CONFIG_FILE = BASE_DIR / "config" / "monetization.json"
 DIST_HTML = BASE_DIR / "dist" / "index.html"
+POSTER_HTML = BASE_DIR / "dist" / "daily_poster.html"
 POSTS_FILE = BASE_DIR / "output" / "daily_posts.md"
 
 DEFAULT_MONETIZATION: dict[str, Any] = {
@@ -396,6 +397,30 @@ def build_html(cases: list[dict[str, Any]], updated_at: str, cfg: dict[str, Any]
     </section>
     <div id="empty-state" class="empty-state">没有匹配当前筛选条件的案例，请尝试清空搜索词或切换分类。</div>
 
+    <section class="section-block" id="pricing-tiers">
+      <h2 class="section-title">标准化自动化代做套餐（明码标价 · 24h 交付）</h2>
+      <div class="aff-grid">
+        <a class="aff-card" href="#pay-modal">
+          <div class="aff-tag">入门效率版 · ¥299</div>
+          <div class="aff-name">单任务爬虫 / 数据清洗脚本</div>
+          <p class="aff-desc">指定网站抓取、Excel/PDF 批量处理、定时导出 CSV/JSON，附完整源码与运行脚本。</p>
+          <span class="aff-cta">扫码下单（备注：基础版） &rarr;</span>
+        </a>
+        <a class="aff-card" href="#pay-modal" style="border-color:rgba(56,189,248,0.5);">
+          <div class="aff-tag">热门实战版 · ¥599</div>
+          <div class="aff-name">全自动监控 + 飞书/Webhook 推送</div>
+          <p class="aff-desc">7x24 小时竞品/热点/价格监控，异常自动推送到飞书/企微/邮箱，含 GitHub Actions 部署。</p>
+          <span class="aff-cta">扫码下单（备注：监控版） &rarr;</span>
+        </a>
+        <a class="aff-card" href="#pay-modal">
+          <div class="aff-tag">商业获客版 · ¥1299</div>
+          <div class="aff-name">AI Agent 获客与内容矩阵流水线</div>
+          <p class="aff-desc">多源采集 + AI 自动改写摘要 + 静态站/日报自动生成 + 1v1 定制部署调试。</p>
+          <span class="aff-cta">扫码下单（备注：获客版） &rarr;</span>
+        </a>
+      </div>
+    </section>
+
     <section class="section-block" id="affiliate-picks">
       <h2 class="section-title">效率工具推荐（Affiliate Tool Picks）</h2>
       <div class="aff-grid">
@@ -554,8 +579,45 @@ def build_daily_posts(cases: list[dict[str, Any]], updated_at: str, cfg: dict[st
     return "\n".join(lines)
 
 
+def build_daily_poster(cases: list[dict[str, Any]], updated_at: str, cfg: dict[str, Any]) -> str:
+    """Generate a 3:4 Xiaohongshu-ready HTML poster for today's top 3 cases."""
+    top3 = cases[:3]
+    site_url = html.escape(str(cfg.get("site_url") or "https://liangzexian01.github.io/auto-income-hub/"))
+    wechat_id = html.escape(str(cfg.get("wechat_id") or "l727283uhdikjvwiih6"))
+    items_html = "\n".join(
+        f"""
+        <div style="background:#151d2e;border:1px solid #26334d;border-radius:14px;padding:16px;margin-bottom:14px;">
+          <div style="font-size:12px;color:#38bdf8;font-weight:700;margin-bottom:4px;">TOP {idx} · {html.escape(str(c.get('source', '')))} · {html.escape(str(c.get('score_label', '')))}</div>
+          <div style="font-size:17px;font-weight:700;color:#f1f5f9;margin-bottom:6px;">{html.escape(str(c.get('title', '')))}</div>
+          <div style="font-size:13px;color:#94a3b8;line-height:1.5;">{html.escape(str(c.get('summary', '')))}</div>
+        </div>"""
+        for idx, c in enumerate(top3, start=1)
+    )
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>今日 AI Agent 搞钱案例海报</title>
+</head>
+<body style="margin:0;background:#070b12;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;display:flex;justify-content:center;padding:24px;">
+  <div style="width:450px;background:linear-gradient(160deg,#0f172a,#1e1b4b);border:1px solid #334155;border-radius:22px;padding:28px;color:#f8fafc;box-shadow:0 20px 50px rgba(0,0,0,0.5);">
+    <div style="display:inline-block;background:rgba(56,189,248,0.18);color:#38bdf8;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:12px;">每日 AI 自动化精选 · {html.escape(updated_at[:10])}</div>
+    <h1 style="margin:0 0 8px;font-size:24px;line-height:1.3;">今天全网最火的 3 个 AI 自动干活项目</h1>
+    <p style="margin:0 0 18px;font-size:13px;color:#94a3b8;">别再手动搬砖，直接抄作业或接单交付</p>
+    {items_html}
+    <div style="margin-top:16px;padding-top:14px;border-top:1px dashed #334155;font-size:12px;color:#cbd5e1;display:flex;justify-content:space-between;align-items:center;">
+      <div>完整案例库：{site_url}</div>
+      <div>定制微信：{wechat_id}</div>
+    </div>
+  </div>
+</body>
+</html>
+"""
+
+
 def build_all() -> dict[str, Any]:
-    """Generate dist/index.html and output/daily_posts.md."""
+    """Generate dist/index.html, dist/daily_poster.html, and output/daily_posts.md."""
     cases, updated_at = load_cases()
     cfg = load_monetization()
     DIST_HTML.parent.mkdir(parents=True, exist_ok=True)
@@ -564,6 +626,9 @@ def build_all() -> dict[str, Any]:
     html_content = build_html(cases, updated_at, cfg)
     DIST_HTML.write_text(html_content, encoding="utf-8")
 
+    poster_content = build_daily_poster(cases, updated_at, cfg)
+    POSTER_HTML.write_text(poster_content, encoding="utf-8")
+
     posts_content = build_daily_posts(cases, updated_at, cfg)
     POSTS_FILE.write_text(posts_content, encoding="utf-8")
 
@@ -571,6 +636,7 @@ def build_all() -> dict[str, Any]:
         "cases_count": len(cases),
         "updated_at": updated_at,
         "html_path": str(DIST_HTML),
+        "poster_path": str(POSTER_HTML),
         "posts_path": str(POSTS_FILE),
     }
 
