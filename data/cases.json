@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T05:50:31+00:00",
+  "updated_at": "2026-11-30T09:33:03+00:00",
   "total": 27,
   "sources": {
     "hacker_news": 15,
@@ -12,11 +12,11 @@
       "url": "https://github.com/vercel-labs/agent-browser",
       "source": "GitHub",
       "category": "DevOps & Coding",
-      "score": 54684,
-      "score_label": "54,684 stars",
+      "score": 54712,
+      "score_label": "54,712 stars",
       "summary": "Browser automation CLI for AI agents",
       "created_at": "2026-01-11T05:38:15Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "59c6ac3cb3b9",
@@ -24,11 +24,11 @@
       "url": "https://github.com/khoj-ai/khoj",
       "source": "GitHub",
       "category": "General",
-      "score": 38288,
-      "score_label": "38,288 stars",
+      "score": 38292,
+      "score_label": "38,292 stars",
       "summary": "Your AI second brain. Self-hostable. Get answers from the web or your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal, autonomous AI (gpt, claude, gemini, llama, qwen, mi...",
       "created_at": "2021-08-16T01:48:44Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "a9138cb9ccab",
@@ -36,11 +36,11 @@
       "url": "https://github.com/Budibase/budibase",
       "source": "GitHub",
       "category": "General",
-      "score": 28457,
-      "score_label": "28,457 stars",
+      "score": 28460,
+      "score_label": "28,460 stars",
       "summary": "AI agents, automations and apps that run your operations. Model agnostic.",
       "created_at": "2019-06-07T11:03:41Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "1357710ea06e",
@@ -48,11 +48,11 @@
       "url": "https://github.com/enescingoz/awesome-n8n-templates",
       "source": "GitHub",
       "category": "Sales & Marketing",
-      "score": 26643,
-      "score_label": "26,643 stars",
+      "score": 26645,
+      "score_label": "26,645 stars",
       "summary": "280+ free n8n automation templates — ready-to-use workflows for Gmail, Telegram, Slack, Discord, WhatsApp, Google Drive, Notion, OpenAI, and more. AI agents, RAG chatbots, email automation, social media, DevOps, and document processing....",
       "created_at": "2025-05-08T18:34:01Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "5471379ee4ff",
@@ -60,11 +60,11 @@
       "url": "https://github.com/activepieces/activepieces",
       "source": "GitHub",
       "category": "DevOps & Coding",
-      "score": 25793,
-      "score_label": "25,793 stars",
+      "score": 25798,
+      "score_label": "25,798 stars",
       "summary": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
       "created_at": "2022-12-03T02:52:46Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "dbbcb182b33b",
@@ -72,11 +72,11 @@
       "url": "https://github.com/citrolabs/ego-lite",
       "source": "GitHub",
       "category": "DevOps & Coding",
-      "score": 24985,
-      "score_label": "24,985 stars",
+      "score": 25026,
+      "score_label": "25,026 stars",
       "summary": "The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents, like Codex or Claude Code, without disturbing you. Zero cost, zero config.",
       "created_at": "2026-04-16T12:51:09Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "6d5173d63e5d",
@@ -84,11 +84,11 @@
       "url": "https://github.com/apify/apify-mcp-server",
       "source": "GitHub",
       "category": "Sales & Marketing",
-      "score": 18489,
-      "score_label": "18,489 stars",
+      "score": 18502,
+      "score_label": "18,502 stars",
       "summary": "The Apify MCP server enables your AI agents to extract data from social media, search engines, maps, e-commerce sites, or any other website using thousands of ready-made scrapers, crawlers, and automation tools available on the Apify Store.",
       "created_at": "2025-01-02T15:43:09Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "2e410438bda2",
@@ -96,11 +96,11 @@
       "url": "https://github.com/nanobrowser/nanobrowser",
       "source": "GitHub",
       "category": "Work & Operations",
-      "score": 14434,
-      "score_label": "14,434 stars",
+      "score": 14437,
+      "score_label": "14,437 stars",
       "summary": "Open-source AI agent for web automation. Use your real, logged-in browser to automate daily tasks.",
       "created_at": "2024-12-31T08:11:27Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "0159e9e3e498",
@@ -108,11 +108,11 @@
       "url": "https://github.com/0x4m4/hexstrike-ai",
       "source": "GitHub",
       "category": "DevOps & Coding",
-      "score": 14005,
-      "score_label": "14,005 stars",
+      "score": 14007,
+      "score_label": "14,007 stars",
       "summary": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research....",
       "created_at": "2025-07-10T17:53:18Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "b53be2308c59",
@@ -120,11 +120,11 @@
       "url": "https://github.com/Tencent/BrowserSkill",
       "source": "GitHub",
       "category": "DevOps & Coding",
-      "score": 10805,
-      "score_label": "10,805 stars",
+      "score": 10816,
+      "score_label": "10,816 stars",
       "summary": "Let AI agents use your real, logged-in browser without interrupting your work. CLI + extension for browser automation across any shell-capable AI agent.",
       "created_at": "2026-06-22T07:24:40Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "bcf3c3b2a74d",
@@ -136,7 +136,7 @@
       "score_label": "16 pts",
       "summary": "AgentState to solve a problem I kept running into: managing state for multi-agent AI systems is surprisingly hard. When you have multiple AI agents that need to coordinate, persist their state, and query each other&#x27;s status, you typ...",
       "created_at": "2025-08-23T04:57:44Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "033d0c34a484",
@@ -148,7 +148,7 @@
       "score_label": "8 pts",
       "summary": "I&#x27;ve been building AI agent pipelines for the past year and curious how others handle it. Specifically: - Do you use a framework (LangChain, CrewAI) or roll your own - How do you handle agent-to-agent data passing? - What does your...",
       "created_at": "2026-04-06T13:34:15Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "a7af2804dd5e",
@@ -160,7 +160,7 @@
       "score_label": "6 pts",
       "summary": "Hacker News discussion on AI agent workflows (6 points, 0 comments).",
       "created_at": "2026-10-20T00:12:44Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "bbb6ca04aca5",
@@ -172,7 +172,7 @@
       "score_label": "6 pts",
       "summary": "Hacker News discussion on AI agent workflows (6 points, 0 comments).",
       "created_at": "2026-04-13T23:42:32Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "05f1d07f8e3d",
@@ -184,7 +184,7 @@
       "score_label": "6 pts",
       "summary": "Hi HN — I built Elf0, a command-line tool to define and run AI agent workflows in YAML. It helps you iterate on small multi-step &quot;agents&quot; without scaffolding a whole codebase. The agent patterns described in Anthropic&#x27;s ar...",
       "created_at": "2025-08-05T16:43:17Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "c20a27bd63f5",
@@ -196,7 +196,7 @@
       "score_label": "6 pts",
       "summary": "A few weeks ago, we started looking for a good framework to build agentic workflows within our Rails monolith at Chatwoot, but couldn&#x27;t find anything that fit our needs. So, we decided to build our own. The SDK lets you create multi...",
       "created_at": "2025-07-01T13:06:21Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "167debcac242",
@@ -208,7 +208,7 @@
       "score_label": "4 pts",
       "summary": "Kelos is a Kubernetes framework for orchestrating autonomous AI coding agents (like Claude Code) in ephemeral pods. The original goal was sandboxing — I didn&#x27;t want to run agents with --dangerously-skip-permissions locally. But the...",
       "created_at": "2026-03-02T14:36:09Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "2ec7aeabe67e",
@@ -220,7 +220,7 @@
       "score_label": "4 pts",
       "summary": "Hacker News discussion on AI agent workflows (4 points, 1 comments).",
       "created_at": "2026-06-04T12:21:17Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "ceea85042551",
@@ -232,7 +232,7 @@
       "score_label": "4 pts",
       "summary": "Hacker News discussion on AI agent workflows (4 points, 0 comments).",
       "created_at": "2025-12-31T13:15:27Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "9b9298e4846c",
@@ -244,7 +244,7 @@
       "score_label": "3 pts",
       "summary": "Hacker News discussion on AI agent workflows (3 points, 1 comments).",
       "created_at": "2026-03-31T09:34:31Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "211d8bc03c27",
@@ -256,7 +256,7 @@
       "score_label": "3 pts",
       "summary": "Hacker News discussion on AI agent workflows (3 points, 1 comments).",
       "created_at": "2026-03-17T22:54:08Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "4aeabcba7104",
@@ -268,7 +268,7 @@
       "score_label": "3 pts",
       "summary": "Hacker News discussion on AI agent workflows (3 points, 1 comments).",
       "created_at": "2025-05-05T20:50:34Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "58a1d0d881ab",
@@ -280,7 +280,7 @@
       "score_label": "3 pts",
       "summary": "Hacker News discussion on AI agent workflows (3 points, 0 comments).",
       "created_at": "2026-07-16T08:06:37Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "3b37627351d7",
@@ -292,7 +292,7 @@
       "score_label": "3 pts",
       "summary": "Hacker News discussion on AI agent workflows (3 points, 0 comments).",
       "created_at": "2026-06-29T22:29:32Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "068e90c18fd2",
@@ -304,7 +304,7 @@
       "score_label": "3 pts",
       "summary": "Hey HN, Two things kept coming up when we talked to teams building internal AI automation: rebuilding the same integrations, and automation touching production with no visibility into what it actually did. So we built Retroshift, run and...",
       "created_at": "2026-03-27T05:44:53Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "16c6011cce1b",
@@ -316,7 +316,7 @@
       "score_label": "2 likes",
       "summary": "In this tutorial, I’ll explain in simple terms what AI, AI agents, and workflows are, and then I’ll...",
       "created_at": "2025-04-29T10:27:33Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     },
     {
       "id": "55cb06f59071",
@@ -328,7 +328,7 @@
       "score_label": "0 likes",
       "summary": "A practical playbook for solo developers and technical leaders to deliver complex API integration with LightESB and AI agents on a budget under $10, with lead-generation CTAs for Medium.",
       "created_at": "2026-04-17T06:45:09Z",
-      "fetched_at": "2026-11-30T05:50:31+00:00"
+      "fetched_at": "2026-11-30T09:33:03+00:00"
     }
   ]
 }
