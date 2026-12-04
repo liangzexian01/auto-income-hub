@@ -1,4 +1,4 @@
-# 每日 AI Agent 赚钱案例精选（生成时间：2026-12-02T22:28:57+00:00）
+# 每日 AI Agent 赚钱案例精选（生成时间：2026-12-04T01:49:03+00:00）
 
 说明：以下内容由 `build_site.py` 根据当日抓取的最高热度项目自动生成，可直接复制微调后发布。
 
@@ -13,13 +13,13 @@
 **正文**：
 最近整理全球自动化案例库时，发现这 3 个工具/讨论热度飙升，非常适合用来提效或接单交付：
 
-1. **vercel-labs/agent-browser**（GitHub · 55,160 stars · DevOps & Coding）
+1. **vercel-labs/agent-browser**（GitHub · 55,349 stars · DevOps & Coding）
    - 亮点：Browser automation CLI for AI agents
    - 链接：https://github.com/vercel-labs/agent-browser
-2. **khoj-ai/khoj**（GitHub · 38,330 stars · General）
+2. **khoj-ai/khoj**（GitHub · 38,337 stars · General）
    - 亮点：Your AI second brain. Self-hostable. Get answers from the web or your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal, autonomous AI (gpt, claude, gemini, llama, qwen, mi...
    - 链接：https://github.com/khoj-ai/khoj
-3. **Budibase/budibase**（GitHub · 28,466 stars · General）
+3. **Budibase/budibase**（GitHub · 28,465 stars · General）
    - 亮点：AI agents, automations and apps that run your operations. Model agnostic.
    - 链接：https://github.com/Budibase/budibase
 
@@ -32,15 +32,15 @@
 
 1/ Today's top 3 AI Agent & automation workflows I just tracked for my directory:
 
-2/ **vercel-labs/agent-browser** (55,160 stars on GitHub)
+2/ **vercel-labs/agent-browser** (55,349 stars on GitHub)
 Browser automation CLI for AI agents
 Link: https://github.com/vercel-labs/agent-browser
 
-3/ **khoj-ai/khoj** (38,330 stars on GitHub)
+3/ **khoj-ai/khoj** (38,337 stars on GitHub)
 Your AI second brain. Self-hostable. Get answers from the web or your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal, autonomous AI (gpt, claude, gemini, llama, qwen, mi...
 Link: https://github.com/khoj-ai/khoj
 
-4/ **Budibase/budibase** (28,466 stars on GitHub)
+4/ **Budibase/budibase** (28,465 stars on GitHub)
 AI agents, automations and apps that run your operations. Model agnostic.
 Link: https://github.com/Budibase/budibase
 
@@ -52,6 +52,6 @@ Link: https://github.com/Budibase/budibase
 
 今日共归档 **27** 条 AI Agent 案例，重点关注以下 3 个高热度方向：
 
-- **[DevOps & Coding] vercel-labs/agent-browser**（55,160 stars）：Browser automation CLI for AI agents（https://github.com/vercel-labs/agent-browser）
-- **[General] khoj-ai/khoj**（38,330 stars）：Your AI second brain. Self-hostable. Get answers from the web or your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal, autonomous AI (gpt, claude, gemini, llama, qwen, mi...（https://github.com/khoj-ai/khoj）
-- **[General] Budibase/budibase**（28,466 stars）：AI agents, automations and apps that run your operations. Model agnostic.（https://github.com/Budibase/budibase）
+- **[DevOps & Coding] vercel-labs/agent-browser**（55,349 stars）：Browser automation CLI for AI agents（https://github.com/vercel-labs/agent-browser）
+- **[General] khoj-ai/khoj**（38,337 stars）：Your AI second brain. Self-hostable. Get answers from the web or your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal, autonomous AI (gpt, claude, gemini, llama, qwen, mi...（https://github.com/khoj-ai/khoj）
+- **[General] Budibase/budibase**（28,465 stars）：AI agents, automations and apps that run your operations. Model agnostic.（https://github.com/Budibase/budibase）
