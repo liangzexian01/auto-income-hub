@@ -1,4 +1,4 @@
-# 每日 AI Agent 赚钱案例精选（生成时间：2026-12-23T06:55:50+00:00）
+# 每日 AI Agent 赚钱案例精选（生成时间：2026-12-24T07:07:56+00:00）
 
 说明：以下内容由 `build_site.py` 根据当日抓取的最高热度项目自动生成，可直接复制微调后发布。
 
@@ -13,13 +13,13 @@
 **正文**：
 最近整理全球自动化案例库时，发现这 3 个工具/讨论热度飙升，非常适合用来提效或接单交付：
 
-1. **vercel-labs/agent-browser**（GitHub · 56,723 stars · DevOps & Coding）
+1. **vercel-labs/agent-browser**（GitHub · 56,758 stars · DevOps & Coding）
    - 亮点：Browser automation CLI for AI agents
    - 链接：https://github.com/vercel-labs/agent-browser
-2. **khoj-ai/khoj**（GitHub · 38,517 stars · General）
+2. **khoj-ai/khoj**（GitHub · 38,527 stars · General）
    - 亮点：Your private AI second brain. Get answers from the web and your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal AI (gpt, claude, gemini, deepseek, kimi)
    - 链接：https://github.com/khoj-ai/khoj
-3. **citrolabs/ego-lite**（GitHub · 29,400 stars · DevOps & Coding）
+3. **citrolabs/ego-lite**（GitHub · 29,560 stars · DevOps & Coding）
    - 亮点：The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents, like Codex or Claude Code, without disturbing you. Zero cost, zero config.
    - 链接：https://github.com/citrolabs/ego-lite
 
@@ -32,15 +32,15 @@
 
 1/ Today's top 3 AI Agent & automation workflows I just tracked for my directory:
 
-2/ **vercel-labs/agent-browser** (56,723 stars on GitHub)
+2/ **vercel-labs/agent-browser** (56,758 stars on GitHub)
 Browser automation CLI for AI agents
 Link: https://github.com/vercel-labs/agent-browser
 
-3/ **khoj-ai/khoj** (38,517 stars on GitHub)
+3/ **khoj-ai/khoj** (38,527 stars on GitHub)
 Your private AI second brain. Get answers from the web and your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal AI (gpt, claude, gemini, deepseek, kimi)
 Link: https://github.com/khoj-ai/khoj
 
-4/ **citrolabs/ego-lite** (29,400 stars on GitHub)
+4/ **citrolabs/ego-lite** (29,560 stars on GitHub)
 The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents, like Codex or Claude Code, without disturbing you. Zero cost, zero config.
 Link: https://github.com/citrolabs/ego-lite
 
@@ -52,6 +52,6 @@ Link: https://github.com/citrolabs/ego-lite
 
 今日共归档 **28** 条 AI Agent 案例，重点关注以下 3 个高热度方向：
 
-- **[DevOps & Coding] vercel-labs/agent-browser**（56,723 stars）：Browser automation CLI for AI agents（https://github.com/vercel-labs/agent-browser）
-- **[General] khoj-ai/khoj**（38,517 stars）：Your private AI second brain. Get answers from the web and your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal AI (gpt, claude, gemini, deepseek, kimi)（https://github.com/khoj-ai/khoj）
-- **[DevOps & Coding] citrolabs/ego-lite**（29,400 stars）：The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents, like Codex or Claude Code, without disturbing you. Zero cost, zero config.（https://github.com/citrolabs/ego-lite）
+- **[DevOps & Coding] vercel-labs/agent-browser**（56,758 stars）：Browser automation CLI for AI agents（https://github.com/vercel-labs/agent-browser）
+- **[General] khoj-ai/khoj**（38,527 stars）：Your private AI second brain. Get answers from the web and your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal AI (gpt, claude, gemini, deepseek, kimi)（https://github.com/khoj-ai/khoj）
+- **[DevOps & Coding] citrolabs/ego-lite**（29,560 stars）：The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents, like Codex or Claude Code, without disturbing you. Zero cost, zero config.（https://github.com/citrolabs/ego-lite）
