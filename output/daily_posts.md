@@ -1,4 +1,4 @@
-# 每日 AI Agent 赚钱案例精选（生成时间：2026-12-27T06:54:19+00:00）
+# 每日 AI Agent 赚钱案例精选（生成时间：2026-12-28T07:49:11+00:00）
 
 说明：以下内容由 `build_site.py` 根据当日抓取的最高热度项目自动生成，可直接复制微调后发布。
 
@@ -13,13 +13,13 @@
 **正文**：
 最近整理全球自动化案例库时，发现这 3 个工具/讨论热度飙升，非常适合用来提效或接单交付：
 
-1. **vercel-labs/agent-browser**（GitHub · 56,888 stars · DevOps & Coding）
+1. **vercel-labs/agent-browser**（GitHub · 56,946 stars · DevOps & Coding）
    - 亮点：Browser automation CLI for AI agents
    - 链接：https://github.com/vercel-labs/agent-browser
-2. **CherryHQ/cherry-studio**（GitHub · 54,842 stars · DevOps & Coding）
+2. **CherryHQ/cherry-studio**（GitHub · 54,878 stars · DevOps & Coding）
    - 亮点：Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use.
    - 链接：https://github.com/CherryHQ/cherry-studio
-3. **khoj-ai/khoj**（GitHub · 38,550 stars · General）
+3. **khoj-ai/khoj**（GitHub · 38,555 stars · General）
    - 亮点：Your private AI second brain. Get answers from the web and your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal AI (gpt, claude, gemini, deepseek, kimi)
    - 链接：https://github.com/khoj-ai/khoj
 
@@ -32,15 +32,15 @@
 
 1/ Today's top 3 AI Agent & automation workflows I just tracked for my directory:
 
-2/ **vercel-labs/agent-browser** (56,888 stars on GitHub)
+2/ **vercel-labs/agent-browser** (56,946 stars on GitHub)
 Browser automation CLI for AI agents
 Link: https://github.com/vercel-labs/agent-browser
 
-3/ **CherryHQ/cherry-studio** (54,842 stars on GitHub)
+3/ **CherryHQ/cherry-studio** (54,878 stars on GitHub)
 Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use.
 Link: https://github.com/CherryHQ/cherry-studio
 
-4/ **khoj-ai/khoj** (38,550 stars on GitHub)
+4/ **khoj-ai/khoj** (38,555 stars on GitHub)
 Your private AI second brain. Get answers from the web and your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal AI (gpt, claude, gemini, deepseek, kimi)
 Link: https://github.com/khoj-ai/khoj
 
@@ -52,6 +52,6 @@ Link: https://github.com/khoj-ai/khoj
 
 今日共归档 **29** 条 AI Agent 案例，重点关注以下 3 个高热度方向：
 
-- **[DevOps & Coding] vercel-labs/agent-browser**（56,888 stars）：Browser automation CLI for AI agents（https://github.com/vercel-labs/agent-browser）
-- **[DevOps & Coding] CherryHQ/cherry-studio**（54,842 stars）：Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use.（https://github.com/CherryHQ/cherry-studio）
-- **[General] khoj-ai/khoj**（38,550 stars）：Your private AI second brain. Get answers from the web and your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal AI (gpt, claude, gemini, deepseek, kimi)（https://github.com/khoj-ai/khoj）
+- **[DevOps & Coding] vercel-labs/agent-browser**（56,946 stars）：Browser automation CLI for AI agents（https://github.com/vercel-labs/agent-browser）
+- **[DevOps & Coding] CherryHQ/cherry-studio**（54,878 stars）：Open-source AI workspace for multi-model chat and workflow automation. Build AI agents with Skills, MCP, and computer use.（https://github.com/CherryHQ/cherry-studio）
+- **[General] khoj-ai/khoj**（38,555 stars）：Your private AI second brain. Get answers from the web and your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal AI (gpt, claude, gemini, deepseek, kimi)（https://github.com/khoj-ai/khoj）
